@@ -120,7 +120,7 @@ source ~/.zshrc
 Each tool is managed by exactly one of them. A tool goes to Homebrew if any of these applies:
 
 - **B1**: it is needed while bootstrapping (during `brew bundle` or `make`, before aqua's `PATH` exists): `aqua`, `mise`, `uv`.
-- **B2**: aqua has no definition for it, or only an unrelated one: `tree` (aqua only has a Rust reimplementation), `cclens`, `herdr`, `mcp-toolbox`.
+- **B2**: aqua has no definition for it, or only an unrelated one: `tree` (aqua only has a Rust reimplementation), `cclens`, `herdr`, `mcp-toolbox`, `defuddle`.
 - **B3**: it has library dependencies, is built from source, integrates with the OS, or is a Python application that is not a single binary: `git`, `emacs`, `gnupg`, `tmux`, `mycli`, `pgcli`.
 - **B4**: the vendor distributes it through its own tap and it has macOS-specific behavior: `mirrord`.
 
