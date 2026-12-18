@@ -12,3 +12,16 @@ bindkey -r '\ec'    # use ALT-C for other purposes
 if (( ${+widgets[fzf-tab-complete]} )); then
     bindkey '^I' fzf-tab-complete
 fi
+
+# Wrap fzf-tab-complete to set LC_COLLATE=ja_JP.UTF-8 only during completion.
+# Under LANG=en_US.UTF-8, macOS /usr/bin/sort -u treats many Japanese filenames
+# as equal and drops candidates (see #225). Check the wrapper marker so that
+# re-sourcing ~/.zshrc (which redefines fzf-tab-complete) re-applies the wrapper
+# while re-sourcing this file alone does not double-wrap it.
+if (( ${+functions[fzf-tab-complete]} )) && [[ $functions[fzf-tab-complete] != *_fzf_tab_complete_orig* ]]; then
+    functions[_fzf_tab_complete_orig]=$functions[fzf-tab-complete]
+    fzf-tab-complete() {
+        local -x LC_COLLATE=ja_JP.UTF-8
+        _fzf_tab_complete_orig "$@"
+    }
+fi
