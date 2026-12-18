@@ -120,7 +120,7 @@ source ~/.zshrc
 Each tool is managed by exactly one of them. A tool goes to Homebrew if any of these applies:
 
 - **B1**: it is needed while bootstrapping (during `brew bundle` or `make`, before aqua's `PATH` exists): `aqua`, `mise`, `uv`.
-- **B2**: aqua has no definition for it, or only an unrelated one: `tree` (aqua only has a Rust reimplementation), `cclens`, `herdr`, `mcp-toolbox`, `defuddle`.
+- **B2**: aqua has no definition for it, or only an unrelated one: `tree` (aqua only has a Rust reimplementation), `cclens`, `herdr`, `mcp-toolbox`.
 - **B3**: it has library dependencies, is built from source, integrates with the OS, or is a Python application that is not a single binary: `git`, `emacs`, `gnupg`, `tmux`, `mycli`, `pgcli`.
 - **B4**: the vendor distributes it through its own tap and it has macOS-specific behavior: `mirrord`.
 
@@ -186,6 +186,8 @@ mise use -g ruby@latest   # set globally
 cd ~/git/your-project
 mise use ruby@3.4         # creates .mise.toml
 ```
+
+`mise-config.toml` also registers `npm:defuddle` through mise's npm backend, so `defuddle` is a standalone tool that keeps working when the active Node.js version changes (a global npm package installed under one Node.js version is not found after switching to another). It is managed by mise rather than Homebrew or aqua; run `mise install` to install it.
 
 `mise-config.toml` also enables `idiomatic_version_file_enable_tools` for `node`, `ruby`, and `go` so legacy version files (`.node-version`, `.ruby-version`, `.go-version`) are resolved alongside `.mise.toml` and `.tool-versions`.
 
