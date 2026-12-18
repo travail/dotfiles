@@ -101,6 +101,8 @@ zstyle ':fzf-tab:*' fzf-flags --tiebreak=index
 # only when list-colors is non-empty; otherwise it falls back to zsh's byte-order sort.
 # LS_COLORS is unset on macOS, so fall back to a no-op color ("no=0" resets only).
 # Side effect: fzf-tab shows symlink candidates as "name/ -> target" instead of "name@".
+# Workaround (#225): zsh/human/fzf/init.sh wraps fzf-tab-complete with LC_COLLATE=ja_JP.UTF-8
+# because macOS sort -u drops Japanese candidates under en_US.UTF-8 (Japanese order differs from ls).
 zstyle ':completion:*' list-colors ${(s.:.)${LS_COLORS:-no=0}}
 
 # Keep the order the completer provides instead of sorting alphabetically.
