@@ -16,6 +16,5 @@ brew "mise"
 brew "uv"
 brew "herdr"
 brew "mcp-toolbox"
-brew "defuddle"
 
 uv "claude-monitor"

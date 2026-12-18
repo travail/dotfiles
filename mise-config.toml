@@ -2,6 +2,7 @@
 go = "1.26.5"
 node = "26"
 pnpm = "latest"
+"npm:defuddle" = "latest"
 ruby = "4.0.2"
 
 [settings]
